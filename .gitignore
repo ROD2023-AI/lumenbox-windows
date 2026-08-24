@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+downloads/
+*.dump
+*.log
+lumen.log
+cookies.txt
+*cookies*.txt
+.idea/
+.vscode/
+*.egg-info/
+.pytest_cache/

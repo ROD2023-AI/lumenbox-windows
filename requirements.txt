@@ -1,0 +1,8 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+yt-dlp>=2026.8.4
+python-multipart>=0.0.12
+yt-dlp-ejs==0.8.0
+yt-dlp-threads>=0.1.0
+pywebview>=6.0
+pillow>=10.0

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>流光影匣 · Lumenbox</title>
+  <meta name="description" content="Lumenbox 流光影匣：Facebook、Instagram、Threads、YouTube、TikTok、抖音、X、Bilibili、小紅書 個人備份" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=lumen26" />
+  <link rel="icon" type="image/png" href="/static/favicon.png?v=lumen26" />
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=lumen26" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("lumen-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="page">
+    <header class="mast">
+      <div class="theme-switch" role="group" aria-label="外觀">
+        <button type="button" data-theme="light">淺色</button>
+        <button type="button" data-theme="dark">深色</button>
+      </div>
+      <p class="kicker">Lumenbox</p>
+      <h1>流光影匣</h1>
+      <p class="lede">貼連結，解析，下載到本機。</p>
+    </header>
+
+    <main>
+      <section id="folder-prompt" class="panel glass folder-prompt" hidden>
+        <div class="folder-prompt-row">
+          <p id="folder-prompt-text">還沒有下載資料夾 ~/LumenBox-DL，要現在建立嗎？</p>
+          <button id="folder-create-btn" type="button">建立</button>
+        </div>
+        <p id="folder-error" class="banner error" hidden></p>
+      </section>
+
+      <section class="panel glass" aria-labelledby="url-label">
+        <label id="url-label" class="field-label" for="url">媒體網址</label>
+        <div class="url-row">
+          <input
+            id="url"
+            name="url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="貼網址，或整段分享文字"
+          />
+          <button id="paste-btn" type="button">貼上</button>
+          <button id="parse-btn" type="button">解析</button>
+        </div>
+        <div class="cookie-row">
+          <span class="field-label" id="cookie-label">登入 Cookies</span>
+          <div class="seg" role="radiogroup" aria-labelledby="cookie-label">
+            <label><input type="radio" name="cookies" value="chrome" checked /> Chrome</label>
+            <label><input type="radio" name="cookies" value="edge" /> Edge</label>
+            <label><input type="radio" name="cookies" value="none" /> 不用</label>
+          </div>
+        </div>
+        <div class="cookie-file-row">
+          <input id="cookie-file" type="file" accept=".txt,text/plain" hidden />
+          <button id="cookie-file-btn" type="button">匯入cookie</button>
+          <span id="cookie-file-check" class="cookie-check" hidden aria-hidden="true">✓</span>
+          <span id="cookie-file-time" class="cookie-time" hidden></span>
+          <button id="cookie-file-clear" type="button" class="ghost-btn" hidden>清除</button>
+        </div>
+        <p id="cookie-file-sites" class="cookie-sites mute" hidden></p>
+        <ul class="chips" aria-label="支援的平台">
+          <li class="chip" data-platform="facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+            Facebook
+          </li>
+          <li class="chip" data-platform="instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.2 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
+            Instagram
+          </li>
+          <li class="chip" data-platform="threads">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 11.3c-.2-3.2-1.9-5-4.8-5-2.2 0-4 1.4-4.3 3.6h2c.2-1.1 1-1.8 2.3-1.8 1.8 0 2.6 1.1 2.7 3.3-1-.5-2.1-.7-3.2-.6-3.1.2-5.1 1.9-4.9 4.3.1 1.4.9 2.6 2.2 3.2 1.1.5 2.4.6 3.8.3.9-.2 1.7-.6 2.3-1.2.5.8.9 1.2 1.7 1.6l1.1-1.6c-.6-.4-1.1-1-1.4-1.8.8-1 1.2-2.3 1.3-3.8a9 9 0 0 0 0-.5zm-4.4 5c-1.6.2-3-.6-3.1-1.8-.1-1.3 1-2.2 3.2-2.3.8 0 1.6.1 2.4.4-.1 2.3-1.2 3.5-2.5 3.7z"/></svg>
+            Threads
+          </li>
+          <li class="chip" data-platform="youtube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.2C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 32 32 0 0 0 0 12a32 32 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.2c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.2A32 32 0 0 0 24 12a32 32 0 0 0-.5-5.8zM9.8 15.5v-7L16 12l-6.2 3.5z"/></svg>
+            YouTube
+          </li>
+          <li class="chip" data-platform="tiktok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 3h2.1c.2 1.7 1.3 3.2 2.8 4.1 1 .6 2.1.9 3.2.9v2.2a7.7 7.7 0 0 1-4.6-1.5v6.7A6.9 6.9 0 1 1 9.4 8.6v2.4a4.6 4.6 0 1 0 3.6 4.5V3z"/></svg>
+            TikTok
+          </li>
+          <li class="chip" data-platform="douyin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 3h2.1c.2 1.7 1.3 3.2 2.8 4.1 1 .6 2.1.9 3.2.9v2.2a7.7 7.7 0 0 1-4.6-1.5v6.7A6.9 6.9 0 1 1 9.4 8.6v2.4a4.6 4.6 0 1 0 3.6 4.5V3z"/></svg>
+            抖音
+          </li>
+          <li class="chip" data-platform="x">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.7 10.3 22.4 1.5h-1.8l-6.7 7.6L8.5 1.5H1.8l8.1 11.6L1.8 22.5h1.8l7.1-8.1 5.6 8.1h6.7l-8.3-12.2zm-2.5 2.9-.8-1.2L4.3 2.9h2.8l5.3 7.6.8 1.2 6.9 9.9h-2.8l-5.6-8.4z"/></svg>
+            X
+          </li>
+          <li class="chip" data-platform="bilibili">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.4 3.2 7 5H4.5A2.5 2.5 0 0 0 2 7.5v11A2.5 2.5 0 0 0 4.5 21h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 5H17l1.6-1.8a1 1 0 1 0-1.5-1.4L14.4 5H9.6L6.9 1.8A1 1 0 0 0 5.4 3.2zM8 10.5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm8 0a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1z"/></svg>
+            Bilibili
+          </li>
+          <li class="chip" data-platform="xiaohongshu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5h9.2A2.8 2.8 0 0 1 18 6.3v14.2l-6-2.6-6 2.6V6.3A2.8 2.8 0 0 1 8.8 3.5H6zm2.8 1.6A1.2 1.2 0 0 0 7.6 6.3v11.3l4.4-1.9 4.4 1.9V6.3a1.2 1.2 0 0 0-1.2-1.2H8.8zM9.2 8h5.6v1.4H9.2V8zm0 2.6h5.6v1.4H9.2v-1.4z"/></svg>
+            小紅書
+          </li>
+        </ul>
+        <p id="form-error" class="banner error" hidden></p>
+      </section>
+
+      <section id="result" class="result" hidden>
+        <article class="card glass">
+          <div class="thumb-wrap">
+            <img id="thumb" alt="" />
+            <span id="platform-badge" class="badge"></span>
+          </div>
+          <div class="meta">
+            <h2 id="title"></h2>
+            <p class="sub">
+              <span id="uploader"></span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span id="duration"></span>
+            </p>
+            <div id="clip-box" class="clip-box" hidden>
+              <div class="clip-head">
+                <span>項目</span>
+                <button id="clip-all" type="button" class="text-btn">全選</button>
+              </div>
+              <ul id="clip-list" class="clip-list"></ul>
+            </div>
+            <fieldset class="quality">
+              <legend>畫質</legend>
+              <div class="seg" role="radiogroup" aria-label="畫質">
+                <label><input type="radio" name="quality" value="best" checked /> 最佳</label>
+                <label><input type="radio" name="quality" value="1080p" /> 1080p</label>
+                <label><input type="radio" name="quality" value="720p" /> 720p</label>
+                <label><input type="radio" name="quality" value="480p" /> 480p</label>
+                <label><input type="radio" name="quality" value="audio" /> 僅音訊 MP3</label>
+              </div>
+            </fieldset>
+            <div class="actions">
+              <button id="dl-btn" type="button">加入佇列</button>
+            </div>
+            <p id="dl-error" class="banner error" hidden></p>
+          </div>
+        </article>
+      </section>
+
+      <section id="queue" class="queue" hidden>
+        <div class="queue-head">
+          <div>
+            <h2>下載佇列</h2>
+            <p>同時最多 2 個，其餘排隊。慢了可以取消。</p>
+          </div>
+          <button id="queue-clear" type="button" class="clear-btn">清除已結束</button>
+        </div>
+        <ul id="queue-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>流光影匣 / Lumenbox · 僅供個人備份合法內容。不支援 DRM。一則多圖可勾選下載。</p>
+    </footer>
+  </div>
+  <script src="/static/app.js?v=lumen26"></script>
+</body>
+</html>
